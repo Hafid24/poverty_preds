@@ -10,6 +10,8 @@ def p90(x): return x.quantile(0.95)
 def cv(x): return x.std() / (x.mean() + 1e-9)
 
 def aggregate_survey_stats(df, value_col='cons_ppp17', id_col='survey_id'):
+    
+    #Max and mix makes CV unstable for target variable stats 
     agg_funcs = [
         'mean', 'median', 'std', 'min', 'max', 
         'count', skew, 
