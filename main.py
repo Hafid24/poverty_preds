@@ -63,7 +63,7 @@ def main():
     train_cleaned_valid = train_cleaned[train_cleaned["cons_ppp17"].notna()].copy()
     train_stats = fe.aggregate_survey_stats(
         train_cleaned_valid, 
-        value_col="utl_exp_ppp17", 
+        value_col="utl_exp_ppp17", ## We cannot rely on 'cons_ppp17' for CDF
         id_col="survey_id"
     )
     
